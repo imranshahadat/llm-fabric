@@ -20,7 +20,7 @@ def make_settings(**overrides: object) -> AppSettings:
     return AppSettings(
         _env_file=None,  # type: ignore[call-arg]
         metadata_filter_fields="source,file_type,kind,page",
-        **overrides,  # type: ignore[arg-type]
+        **overrides,
     )
 
 
