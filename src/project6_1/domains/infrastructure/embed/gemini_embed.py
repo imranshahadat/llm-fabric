@@ -25,10 +25,13 @@ class GeminiEmbeddingModel(BaseLangChainEmbed):
                 provider=self.PROVIDER,
             ) from import_error
 
-        # Pass the SecretStr straight through — no need to unwrap and re-wrap.
+        # gemini-embedding-001 returns 3072 dimensions by default, which
+        # will NOT match the Qdrant collection (1024 by default). Ask the
+        # API for exactly the collection's size instead.
         self._client = GoogleGenerativeAIEmbeddings(
             model=self._embed_model_name,
             api_key=self._settings.gemini_api_key,
+            output_dimensionality=self._settings.qdrant_vector_size,
         )
 
     def _get_configured_model_name(self) -> str:
@@ -43,6 +46,10 @@ class GeminiEmbeddingModel(BaseLangChainEmbed):
     def _generate_embedding_sync(self, request: EmbedRequest) -> list[float]:
         """Request an embedding vector from Google Gemini and return it."""
         try:
+            # No manual normalization needed: Qdrant uses COSINE distance and
+            # the semantic cache normalizes before comparing, so vector scale
+            # never affects scores (relevant because truncated dimensions
+            # below 3072 are not auto-normalized by Google).
             return self._client.embed_query(request["text"])
         except Exception as provider_error:
             # One line — picks LLMAuthError / LLMRateLimitError / etc. automatically.

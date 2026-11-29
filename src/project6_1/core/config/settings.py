@@ -48,7 +48,7 @@ class AppSettings(_Base):
     # ------ embed selction ------
 
     embed_provider: LLMProviderEnum = Field(
-        default=LLMProviderEnum.GEMINI, validation_alias="EMBED_PROVIDER"
+        default=LLMProviderEnum.VERCEL, validation_alias="EMBED_PROVIDER"
     )
 
     # ---- Vector Database Selection ----
@@ -124,6 +124,10 @@ class AppSettings(_Base):
         default="rag-knowledge-base", validation_alias="QDRANT_COLLECTION"
     )
     qdrant_vector_size: int = Field(default=1024, validation_alias="QDRANT_DIMENSION")
+    # HTTP timeout (seconds) for every Qdrant request. The client library's
+    # own default is only 5s, which is too small for large upserts to a
+    # remote (cloud) cluster — hence a much larger default here.
+    qdrant_timeout: int = Field(default=60, validation_alias="QDRANT_TIMEOUT")
 
     # Hybrid Search
     use_hybrid_search: bool = Field(default=True, validation_alias="USE_HYBRID_SEARCH")

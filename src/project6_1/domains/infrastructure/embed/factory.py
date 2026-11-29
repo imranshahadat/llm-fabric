@@ -8,19 +8,28 @@ from ....core.config.settings import AppSettings, get_settings
 from ....core.exceptions.llm import LLMProviderError
 from ...interfaces.embed.base import BaseEmbed
 from ._builder import build_provider_adapter
+from .cohere_embed import CohereEmbeddingModel
 from .gemini_embed import GeminiEmbeddingModel
+from .openrouter_embed import OpenRouterEmbeddingModel
+from .vercel_embed import VercelEmbeddingModel
 
 # Provider name -> adapter class. Keys MUST cover every literal in
 # the embedding provider enum so the config can never ask for a provider we
 # can't build.
 EMBED_REGISTRY: dict[str, Callable[[AppSettings], BaseEmbed]] = {
     "gemini": GeminiEmbeddingModel,
+    "vercel": VercelEmbeddingModel,
+    "cohere": CohereEmbeddingModel,
+    "openrouter": OpenRouterEmbeddingModel,
 }
 
 # Provider name -> dotted path into AppSettings for the required API key.
 # Providers that need NO key are absent from this map.
 EMBED_API_KEY_REQUIREMENTS: dict[str, str] = {
     "gemini": "gemini_api_key",
+    "vercel": "vercel_api_key",
+    "cohere": "cohere_api_key",
+    "openrouter": "openrouter_api_key",
 }
 
 

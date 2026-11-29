@@ -11,6 +11,7 @@ from typing import Any, cast
 from qdrant_client import QdrantClient, models
 
 from ....core.config.settings import AppSettings
+from ....core.exceptions.vector_store import EmbeddingDimensionMismatchError
 from ....core.logging.setup import get_logger
 from ...interfaces.vector_store.base import (
     BaseVectorStore,
@@ -38,7 +39,15 @@ class QdrantVectorStore(BaseVectorStore):
             settings.qdrant_api_key.get_secret_value() if settings.qdrant_api_key else None
         )
 
-        self._client = QdrantClient(url=settings.qdrant_url, api_key=api_key)
+        # qdrant-client's own default timeout is only 5 seconds, which is
+        # far too small for large upserts to a remote/cloud cluster — the
+        # request dies with "ResponseHandlingException: The read operation
+        # timed out". Use the configured (much larger) timeout instead.
+        self._client = QdrantClient(
+            url=settings.qdrant_url,
+            api_key=api_key,
+            timeout=settings.qdrant_timeout,
+        )
         self._collection_name = settings.qdrant_collection_name
         self._vector_size = settings.qdrant_vector_size
 
@@ -76,6 +85,16 @@ class QdrantVectorStore(BaseVectorStore):
         """
         points: list[models.PointStruct] = []
         for doc in documents:
+            # Fail fast with a clear message instead of letting Qdrant reply
+            # "400 Vector dimension error: expected dim: 1024, got 3072".
+            if len(doc["embedding"]) != self._vector_size:
+                raise EmbeddingDimensionMismatchError(
+                    f"embedding for document {doc['id']} has {len(doc['embedding'])} "
+                    f"dimensions but collection {self._collection_name!r} expects "
+                    f"{self._vector_size}. Fix: embed with output dimension "
+                    f"{self._vector_size} (EMBED provider settings) or recreate the "
+                    f"collection at the new size."
+                )
             metadata = doc["metadata"]
 
             # "" is the key Qdrant uses for the unnamed (default) dense vector.
