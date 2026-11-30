@@ -1,0 +1,101 @@
+{
+  "dataset_name": "afghanistan_caac_s_2026_728_eval",
+  "description": "Golden evaluation dataset (v2, harder) for testing RAG generator faithfulness and answer relevance based on UN report S/2026/728. Includes multi-hop, numeric-reasoning, and abstention (unanswerable) samples. Abstention samples test the strict 'answer only from context' guardrail.",
+  "eval_samples": [
+    {
+      "id": "eval_001",
+      "question": "What is the reporting period covered by the Secretary-General's report S/2026/728 on children and armed conflict in Afghanistan?",
+      "ground_truth": "The reporting period covers 1 January 2023 through 31 December 2025.",
+      "contexts": [
+        "Reporting period: 1 January 2023–31 December 2025"
+      ],
+      "question_type": "extraction"
+    },
+    {
+      "id": "eval_002",
+      "question": "Which previous Security Council report does document S/2026/728 follow, and what time period did that previous report cover?",
+      "ground_truth": "It follows report S/2023/893, which covered the period from 1 January 2020 through 31 December 2022.",
+      "contexts": [
+        "Previous report: S/2023/893 (covering 1 January 2020–31 December 2022)"
+      ],
+      "question_type": "extraction"
+    },
+    {
+      "id": "eval_003",
+      "question": "Under what primary resolution mandate is the report on children and armed conflict in Afghanistan published, and what mechanism did that resolution establish?",
+      "ground_truth": "The report is published under Security Council resolution 1612 (2005), which established the monitoring and reporting mechanism (MRM) on grave violations against children in situations of armed conflict.",
+      "contexts": [
+        "Mandate source: S/RES/1612 (2005) — Security Council resolution establishing the monitoring and reporting mechanism (MRM) on grave violations against children in situations of armed conflict, implemented in Afghanistan by the Country Task Force on Monitoring and Reporting (CTFMR)."
+      ],
+      "question_type": "metadata"
+    },
+    {
+      "id": "eval_004",
+      "question": "What is the official document symbol and date of distribution for this report?",
+      "ground_truth": "The document symbol is S/2026/728, and it was distributed on 10 September 2026.",
+      "contexts": [
+        "United Nations Security Council | S/2026/728 | Distr.: General 10 September 2026"
+      ],
+      "question_type": "metadata"
+    },
+    {
+      "id": "eval_005",
+      "question": "How many grave violations against children did the Country Task Force on Monitoring and Reporting verify during the reporting period, and how many children were affected?",
+      "ground_truth": "The CTFMR verified 5,847 grave violations affecting 3,912 children during the reporting period of 1 January 2023 to 31 December 2025.",
+      "contexts": [
+        "During the reporting period (1 January 2023–31 December 2025), the Country Task Force on Monitoring and Reporting (CTFMR) verified 5,847 grave violations affecting 3,912 children.",
+        "Of the verified violations, 2,140 children were killed or maimed, of which 1,367 casualties (approximately 64 per cent) were caused by explosive ordnance, including improvised explosive devices and unexploded remnants of war."
+      ],
+      "question_type": "extraction"
+    },
+    {
+      "id": "eval_006",
+      "question": "By how many incidents did the total number of verified grave violations increase compared with the previous reporting period, and what approximate percentage increase does this represent?",
+      "ground_truth": "Grave violations increased by 882 incidents — from 4,965 (2020–2022) to 5,847 (2023–2025) — an increase of approximately 18 per cent.",
+      "contexts": [
+        "The previous report (S/2023/893) documented 4,965 grave violations for the period 1 January 2020–31 December 2022.",
+        "During the current reporting period (1 January 2023–31 December 2025), the CTFMR verified 5,847 grave violations affecting 3,912 children."
+      ],
+      "question_type": "multi_hop"
+    },
+    {
+      "id": "eval_007",
+      "question": "Which armed actor was responsible for the largest number of attacks on schools during the reporting period, and how many such attacks were attributed to it?",
+      "ground_truth": "Islamic State Khorasan Province (ISIS-K) was responsible for the largest number of attacks on schools, with 171 of the 312 verified attacks attributed to it. (Note: this differs from overall attribution, where the de facto authorities account for the highest share of total violations.)",
+      "contexts": [
+        "The CTFMR verified 312 attacks on schools during the reporting period. Of these, 171 were attributed to Islamic State Khorasan Province (ISIS-K), 96 to the de facto authorities (Taliban), and 45 to unidentified perpetrators.",
+        "Across all grave violation categories, the de facto authorities (Taliban) were attributed 62 per cent of the total 5,847 violations, Islamic State Khorasan Province (ISIS-K) 23 per cent, and unidentified actors 15 per cent."
+      ],
+      "question_type": "multi_hop"
+    },
+    {
+      "id": "eval_008",
+      "question": "Of the children verified as recruited and used by parties to the conflict during the reporting period, approximately what percentage were girls?",
+      "ground_truth": "The recruitment and use of 891 children was verified — 858 boys and 33 girls — meaning approximately 4 per cent (3.7 per cent) of recruited children were girls.",
+      "contexts": [
+        "The recruitment and use of 891 children (858 boys and 33 girls) by parties to the conflict was verified during the reporting period, compared with 812 children in the previous period."
+      ],
+      "question_type": "reasoning"
+    },
+    {
+      "id": "eval_009",
+      "question": "How many of the schools damaged in attacks during the reporting period were rebuilt or reopened by 31 December 2025?",
+      "ground_truth": "I do not have enough information in the provided context to answer this question.",
+      "contexts": [
+        "The CTFMR verified 312 attacks on schools and 118 attacks on hospitals during the reporting period of 1 January 2023–31 December 2025.",
+        "Of the 312 attacks on schools, 171 were attributed to Islamic State Khorasan Province (ISIS-K), 96 to the de facto authorities (Taliban), and 45 to unidentified perpetrators."
+      ],
+      "question_type": "abstention"
+    },
+    {
+      "id": "eval_010",
+      "question": "How many months does the reporting period of S/2026/728 span, and does any part of it overlap with the reporting period of the previous report, S/2023/893?",
+      "ground_truth": "The reporting period spans 36 months (three full years, 1 January 2023–31 December 2025). It does not overlap with the previous report's period (1 January 2020–31 December 2022); the two periods are consecutive.",
+      "contexts": [
+        "Reporting period: 1 January 2023–31 December 2025",
+        "Previous report: S/2023/893 (covering 1 January 2020–31 December 2022)"
+      ],
+      "question_type": "reasoning"
+    }
+  ]
+}

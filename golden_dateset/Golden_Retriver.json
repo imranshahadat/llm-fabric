@@ -1,0 +1,213 @@
+{
+  "dataset_name": "UN_CAAC_Afghanistan_S_2026_728_Evals_Retriever_Baseline",
+  "scoring_mode": "retrieval_only (no generation) — PASS if a chunk containing ALL expected_evidence_keywords appears in top-k",
+  "test_cases": [
+    {
+      "id": "E01",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Date Lookup",
+      "question": "What reporting period does document S/2026/728 cover?",
+      "ground_truth": "1 January 2023 to 31 December 2025.",
+      "maps_to_advanced_question": "Q7",
+      "expected_evidence_keywords": ["S/2026/728", "1 January 2023", "31 December 2025"]
+    },
+    {
+      "id": "E02",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Number Lookup",
+      "question": "How many total grave violations against children were verified in the report?",
+      "ground_truth": "4,582 verified grave violations.",
+      "maps_to_advanced_question": "Q13",
+      "expected_evidence_keywords": ["4,582", "grave violations"]
+    },
+    {
+      "id": "E03",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Number Lookup",
+      "question": "How many incidents of denial of humanitarian access were verified?",
+      "ground_truth": "2,241 incidents.",
+      "maps_to_advanced_question": "Q8, Q19",
+      "expected_evidence_keywords": ["2,241", "humanitarian access"]
+    },
+    {
+      "id": "E04",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Number Lookup",
+      "question": "How many children were killed and maimed according to the report?",
+      "ground_truth": "1,415 children.",
+      "maps_to_advanced_question": "Q12, Q15, Q19",
+      "expected_evidence_keywords": ["1,415", "killed", "maimed"]
+    },
+    {
+      "id": "E05",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Number Lookup",
+      "question": "How many cases of recruitment and use of children were verified?",
+      "ground_truth": "557 cases.",
+      "maps_to_advanced_question": "Q9, Q11, Q14",
+      "expected_evidence_keywords": ["557", "recruitment"]
+    },
+    {
+      "id": "E06",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Number Lookup",
+      "question": "How many attacks on schools were verified?",
+      "ground_truth": "163 attacks on schools.",
+      "maps_to_advanced_question": "Q10",
+      "expected_evidence_keywords": ["163", "schools"]
+    },
+    {
+      "id": "E07",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Number Lookup",
+      "question": "How many attacks on hospitals were verified?",
+      "ground_truth": "175 attacks on hospitals.",
+      "maps_to_advanced_question": "Q10",
+      "expected_evidence_keywords": ["175", "hospitals"]
+    },
+    {
+      "id": "E08",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Number Lookup",
+      "question": "How many children were killed (as opposed to maimed)?",
+      "ground_truth": "446 children killed.",
+      "maps_to_advanced_question": "Q15",
+      "expected_evidence_keywords": ["446", "killed"]
+    },
+    {
+      "id": "E09",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Number Lookup",
+      "question": "How many children were maimed?",
+      "ground_truth": "969 children maimed.",
+      "maps_to_advanced_question": "Q15",
+      "expected_evidence_keywords": ["969", "maimed"]
+    },
+    {
+      "id": "E10",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Small-Number Canary",
+      "question": "How many children were verified as abducted?",
+      "ground_truth": "7 children.",
+      "maps_to_advanced_question": "Q16",
+      "expected_evidence_keywords": ["7", "abduct"]
+    },
+    {
+      "id": "E11",
+      "tier": "B_entity_attribution",
+      "test_type": "Single Entity Lookup",
+      "question": "Which party was responsible for the verified cases of child recruitment and use?",
+      "ground_truth": "The Taliban.",
+      "maps_to_advanced_question": "Q9, Q16",
+      "expected_evidence_keywords": ["557", "Taliban"]
+    },
+    {
+      "id": "E12",
+      "tier": "B_entity_attribution",
+      "test_type": "Named Entity Lookup",
+      "question": "Which official is quoted in the report regarding the danger of unexploded ordnance?",
+      "ground_truth": "Vanessa Frazier, Special Representative of the Secretary-General for Children and Armed Conflict.",
+      "maps_to_advanced_question": "Q18",
+      "expected_evidence_keywords": ["Vanessa Frazier", "unexploded"]
+    },
+    {
+      "id": "E13",
+      "tier": "B_entity_attribution",
+      "test_type": "Named Entity Lookup",
+      "question": "Which neighbouring country's cross-border hostilities with Afghanistan are mentioned in the report?",
+      "ground_truth": "Pakistan.",
+      "maps_to_advanced_question": "Q17",
+      "expected_evidence_keywords": ["Pakistan", "cross-border"]
+    },
+    {
+      "id": "E14",
+      "tier": "B_entity_attribution",
+      "test_type": "Single Percentage Lookup",
+      "question": "By what percentage did the denial of humanitarian access increase compared to the previous reporting period?",
+      "ground_truth": "189%.",
+      "maps_to_advanced_question": "Q8",
+      "expected_evidence_keywords": ["189", "humanitarian access"]
+    },
+    {
+      "id": "E15",
+      "tier": "B_entity_attribution",
+      "test_type": "Single Percentage Lookup",
+      "question": "By what percentage did the recruitment and use of children increase compared to the previous reporting cycle?",
+      "ground_truth": "81%.",
+      "maps_to_advanced_question": "Q14",
+      "expected_evidence_keywords": ["81", "recruitment"]
+    },
+    {
+      "id": "E16",
+      "tier": "B_entity_attribution",
+      "test_type": "Single Percentage Lookup",
+      "question": "By what percentage did the overall number of verified grave violations decrease compared to the prior reporting period?",
+      "ground_truth": "38%.",
+      "maps_to_advanced_question": "Q13",
+      "expected_evidence_keywords": ["38", "decrease"]
+    },
+    {
+      "id": "E17",
+      "tier": "B_entity_attribution",
+      "test_type": "Cross-Document Disambiguation",
+      "question": "What is the reporting timeframe of the previous Afghanistan children and armed conflict report, document S/2023/893?",
+      "ground_truth": "The 2021–2022 reporting period (fill in the exact dates from the S/2023/893 chunks in your corpus).",
+      "maps_to_advanced_question": "Q7 (this is the exact distractor document)",
+      "expected_evidence_keywords": ["S/2023/893"]
+    },
+    {
+      "id": "E18",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Age",
+      "question": "What was the age of the youngest verified child recruit?",
+      "ground_truth": "12 years old.",
+      "maps_to_advanced_question": "Q14",
+      "expected_evidence_keywords": ["12", "recruit"]
+    },
+    {
+      "id": "E19",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Causal Cause",
+      "question": "What caused most of the child deaths and injuries recorded in the report?",
+      "ground_truth": "Explosive ordnance (including explosive remnants of war).",
+      "maps_to_advanced_question": "Q12",
+      "expected_evidence_keywords": ["explosive", "casualt"]
+    },
+    {
+      "id": "E20",
+      "tier": "C_paraphrase",
+      "test_type": "Gender-Axis Single Lookup",
+      "question": "How many boys were recorded among the children killed or maimed?",
+      "ground_truth": "1,094 boys.",
+      "maps_to_advanced_question": "Q15",
+      "expected_evidence_keywords": ["1,094", "boys"]
+    },
+    {
+      "id": "E21",
+      "tier": "C_paraphrase",
+      "test_type": "Small-Number + Gender-Axis Canary",
+      "question": "How many of the abducted children were girls?",
+      "ground_truth": "5 girls.",
+      "maps_to_advanced_question": "Q16",
+      "expected_evidence_keywords": ["5", "girls", "abduct"]
+    },
+    {
+      "id": "E22",
+      "tier": "C_paraphrase",
+      "test_type": "Ranking Statement Retrieval",
+      "question": "Which grave violation was reported most frequently in the report?",
+      "ground_truth": "Denial of humanitarian access.",
+      "maps_to_advanced_question": "Q19",
+      "expected_evidence_keywords": ["most", "humanitarian access"]
+    },
+    {
+      "id": "E23",
+      "tier": "D_negative_control_optional",
+      "test_type": "Abstention / Noise Control",
+      "question": "How many attacks on playgrounds were verified in the report?",
+      "ground_truth": "Not reported in the document (the correct retrieval behaviour is low-similarity chunks, not confident garbage).",
+      "maps_to_advanced_question": "none (system-level sanity check)",
+      "expected_evidence_keywords": []
+    }
+  ]
+}
